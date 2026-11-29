@@ -137,6 +137,12 @@ section{padding-block:clamp(72px,10vw,128px)}
 .show-text{display:grid;gap:22px;min-width:0}
 .stamp{display:inline-flex;align-items:baseline;gap:10px;font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(46px,7vw,84px);color:var(--gold);line-height:1}
 .stamp small{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.16em;color:var(--muted)}
+.film2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:44px;padding-top:36px;border-top:1px solid rgba(242,165,65,.25)}
+.film2 .yt-fig{margin:0;border-radius:6px;overflow:hidden;background:var(--ink-3);position:relative}
+.film2 .yt-fig img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.film2 .num{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--gold,#F2A541)}
+.film2 h3{margin:6px 0 10px;font-size:clamp(24px,3vw,34px);line-height:1.15}
+@media(max-width:760px){.film2{grid-template-columns:1fr;gap:18px}}
 .frames{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-width:0}
 .frames figure{margin:0;border-radius:6px;overflow:hidden;background:var(--ink-3);position:relative}
 .frames figure:first-child{grid-column:1/-1}
@@ -543,6 +549,15 @@ footer small{color:var(--muted);font-size:13px}
         <figure class="yt-fig"><a href="https://youtu.be/QbP7PfDzJtw" target="_blank" rel="noopener" aria-label="Watch ONE LAST TIME on YouTube"><span class="yt-play" aria-hidden="true">▶</span><img src="img/olt-wide.webp" alt="ONE LAST TIME film poster, two survivors in a ruined Phnom Penh" width="1672" height="941" loading="lazy"></a><figcaption>ONE LAST TIME</figcaption></figure>
         <figure><img src="img/olt-pp2044.webp" alt="ONE LAST TIME, Phnom Penh 2044 scene" width="1448" height="1086" loading="lazy"><figcaption>PHNOM PENH 2044</figcaption></figure>
         <figure class="poster-fig"><img src="img/olt-poster-2.webp" alt="ONE LAST TIME portrait poster" width="1024" height="1536" loading="lazy"><figcaption>100% AI</figcaption></figure>
+      </div>
+    </div>
+    <div class="wrap film2" id="film-2">
+      <figure class="yt-fig"><a href="https://youtu.be/HTN9BdQqwSU" target="_blank" rel="noopener" aria-label="Watch Churning of the Ocean of Milk on YouTube"><span class="yt-play" aria-hidden="true">▶</span><img src="img/churning-wide.webp" alt="Churning of the Ocean of Milk, a film made with AI" width="1920" height="1080" loading="lazy"></a></figure>
+      <div>
+        <div class="num"><span class="km">ភាពយន្តទី ២</span><span class="en">FILM 02</span></div>
+        <h3><span class="km">ការកូរសមុទ្រទឹកដោះ</span><span class="en">Churning of the Ocean of Milk</span></h3>
+        <p class="lead"><span class="km">ភាពយន្តទីពីររបស់យើង ដែលបង្កើតដោយ AI ទាំងស្រុង · ២០ នាទី</span><span class="en">Our second film, made entirely with AI · 20 minutes</span></p>
+        <a class="btn btn-gold yt-btn" href="https://youtu.be/HTN9BdQqwSU" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg><span class="km">មើលភាពយន្តនៅលើ YouTube</span><span class="en">Watch the film on YouTube</span></a>
       </div>
     </div>
     <div class="wrap more-work">
