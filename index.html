@@ -521,6 +521,40 @@ h1 .en,h2 .en{font-family:var(--serif)!important;font-stretch:normal!important;f
 .reel-grid:has(.wide) .reel:not(.wide){grid-row:span 2}
 .reel.wide video{aspect-ratio:16/9}
 @media(max-width:760px){.reel-grid:has(.wide){grid-template-columns:1fr}.reel-grid:has(.wide) .reel:not(.wide){grid-row:auto}}
+
+/* two courses */
+.co-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px}
+.co-card{position:relative;border:1px solid rgba(224,174,69,.4);border-radius:14px;padding:26px 26px 24px;background:linear-gradient(160deg,#1b1914,#111113 60%);box-shadow:0 30px 70px -40px #000;display:grid;gap:14px;align-content:start}
+.co-new{border-color:rgba(240,200,110,.75);box-shadow:0 30px 70px -40px #000,0 0 0 1px rgba(240,200,110,.25),0 0 40px -10px rgba(224,174,69,.35)}
+.co-badge{position:absolute;top:-12px;right:20px;font:800 12px/1 var(--mono);letter-spacing:.2em;padding:7px 12px;border-radius:999px;color:#1a1204;background:var(--gold-grad)}
+.co-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.co-date{color:var(--gold);font-weight:700}
+.co-card h3{font-size:clamp(26px,3vw,34px)}
+.co-row{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px dashed rgba(224,174,69,.3)}
+.co-when{font:700 12px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.co-what b{display:block;font-weight:600;line-height:1.45}.co-what small{color:var(--muted);font-size:14px}
+.co-btn{justify-self:start;margin-top:6px}
+.co-note{margin-top:22px;color:var(--muted);font-size:15px}
+@media(max-width:760px){.co-grid{grid-template-columns:1fr}}
+/* trainers: cut-out portraits with a gold halo and a ring of cards spinning in 3D */
+.tr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:34px}
+.tr-card{display:grid;gap:18px;align-content:start}
+.tr-stage{position:relative;aspect-ratio:4/5;perspective:1100px;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s ease-out}
+.tr-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transform:translateZ(0);filter:drop-shadow(0 20px 30px rgba(0,0,0,.7))}
+.tr-halo{position:absolute;left:50%;top:34%;width:78%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:1.5px solid rgba(240,214,160,.8);box-shadow:0 0 30px rgba(224,174,69,.45),inset 0 0 40px rgba(224,174,69,.25);background:radial-gradient(circle,rgba(224,174,69,.22),transparent 65%);transform:translateZ(-120px)}
+.tr-ring{position:absolute;left:50%;top:58%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-14deg) rotateY(0deg);animation:trspin 22s linear infinite;animation-delay:var(--d,0s)}
+.tr-tile{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:rotateY(calc(var(--i)*45deg)) translateZ(clamp(105px,10.5vw,138px)) rotateY(calc(var(--i)*-45deg))}
+.tr-tile b{display:block;translate:-50% -50%;white-space:nowrap;font:700 12px/1 var(--body);letter-spacing:.06em;padding:8px 12px;border-radius:999px;color:#1a1204;background:var(--gold-grad);border:1px solid rgba(255,245,215,.6);box-shadow:0 6px 16px rgba(0,0,0,.55);animation:trface 22s linear infinite;animation-delay:var(--d,0s)}
+@keyframes trface{from{transform:rotateY(0deg) rotateX(14deg)}to{transform:rotateY(-360deg) rotateX(14deg)}}
+@keyframes trspin{to{transform:rotateX(-14deg) rotateY(360deg)}}
+.tr-info h3{font-size:clamp(24px,2.4vw,30px)}
+.tr-role{color:var(--gold);font-weight:600;margin:6px 0 10px}
+.tr-list{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:15px;color:#E7E1D6}
+.tr-list li{padding-left:16px;position:relative}.tr-list li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--gold-grad)}
+.tr-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tr-tag{font:700 12px/1 var(--mono);letter-spacing:.1em;padding:7px 11px;border-radius:999px;border:1px solid rgba(224,174,69,.55);color:var(--gold)}
+@media(max-width:900px){.tr-grid{grid-template-columns:1fr;max-width:460px;margin-inline:auto}.tr-ring,.tr-tile b{animation-duration:32s}}
+@media(prefers-reduced-motion:reduce){.tr-ring,.tr-tile b{animation:none}}
 </style>
 
 <header class="top">
@@ -530,7 +564,7 @@ h1 .en,h2 .en{font-family:var(--serif)!important;font-stretch:normal!important;f
       <a href="#film"><span class="km">ស្នាដៃ</span><span class="en">The film</span></a>
       <a href="#learn"><span class="km">អ្វីដែលអ្នកនឹងរៀន</span><span class="en">What you learn</span></a>
       <a href="#price"><span class="km">តម្លៃ</span><span class="en">Price</span></a>
-      <a href="#teacher"><span class="km">គ្រូបង្វឹក</span><span class="en">Teacher</span></a>
+      <a href="#courses"><span class="km">វគ្គសិក្សា</span><span class="en">Courses</span></a><a href="#teacher"><span class="km">គ្រូបង្វឹក</span><span class="en">Trainers</span></a>
       <a href="#faq"><span class="km">សំណួរ</span><span class="en">FAQ</span></a>
       <a href="/prompts/"><span class="km">Prompt ឥតគិតថ្លៃ</span><span class="en">Free prompts</span></a>
     </nav>
@@ -716,6 +750,32 @@ h1 .en,h2 .en{font-family:var(--serif)!important;font-stretch:normal!important;f
     </div>
   </section>
 
+  <!-- TWO COURSES -->
+  <section class="courses" id="courses" style="padding-top:0">
+    <div class="wrap">
+      <div class="label"><span class="km">វគ្គសិក្សា</span><span class="en">Courses</span></div>
+      <h2 style="margin-top:18px"><span class="km">វគ្គសិក្សាមួយថ្ងៃ ២ ប្រភេទ</span><span class="en">Two one-day courses.</span></h2>
+      <div class="co-grid">
+        <article class="co-card">
+          <div class="co-top"><span class="co-date"><span class="km">ថ្ងៃសៅរ៍ ៥ ធ្នូ ២០២៦</span><span class="en">Saturday 5 December 2026</span></span><span class="co-seats"><span class="km">១២ កន្លែង</span><span class="en">12 seats</span></span></div>
+          <h3><span class="km">បង្កើតភាពយន្តដោយ AI</span><span class="en">AI Film</span></h3>
+          <div class="co-row"><span class="co-when"><span class="km">ព្រឹក</span><span class="en">Morning</span></span><span class="co-what"><b><span class="km">ផ្នត់គំនិត និងការរៀបចំរឿង</span><span class="en">Mindset and planning your story</span></b><small>Leo SAN · Ung Sambath</small></span></div>
+          <div class="co-row"><span class="co-when"><span class="km">រសៀល</span><span class="en">Afternoon</span></span><span class="co-what"><b><span class="km">បង្កើតភាពយន្តខ្លីរបស់អ្នកជាមួយ AI</span><span class="en">Make your own short film with AI</span></b><small>Ung Sambath</small></span></div>
+          <a class="btn btn-gold co-btn" href="#register" data-course="film"><span class="km">ចុះឈ្មោះ</span><span class="en">Register</span></a>
+        </article>
+        <article class="co-card co-new">
+          <span class="co-badge">NEW</span>
+          <div class="co-top"><span class="co-date"><span class="km">ថ្ងៃទី ១២ មករា ២០២៧</span><span class="en">12 January 2027</span></span><span class="co-seats"><span class="km">២០ កន្លែង</span><span class="en">20 seats</span></span></div>
+          <h3><span class="km">ទីផ្សារឌីជីថលជាមួយ AI</span><span class="en">Digital Marketing with AI</span></h3>
+          <div class="co-row"><span class="co-when"><span class="km">ព្រឹក</span><span class="en">Morning</span></span><span class="co-what"><b><span class="km">ទីផ្សារឌីជីថលជាអ្វី និងរបៀបបិទការលក់</span><span class="en">What digital marketing is, and how to close a sale</span></b><small>Sam Ath SOK</small></span></div>
+          <div class="co-row"><span class="co-when"><span class="km">រសៀល</span><span class="en">Afternoon</span></span><span class="co-what"><b><span class="km">បង្កើតវីដេអូផ្សព្វផ្សាយជាមួយ AI</span><span class="en">Make marketing videos with AI</span></b><small>Ung Sambath</small></span></div>
+          <a class="btn btn-gold co-btn" href="#register" data-course="marketing"><span class="km">ចុះឈ្មោះ</span><span class="en">Register</span></a>
+        </article>
+      </div>
+      <p class="co-note"><span class="km">វគ្គទាំងពីរ៖ $149 សម្រាប់សិស្ស ១០ នាក់ដំបូង (ពីមុន $499) · រួមបញ្ចូល ការជាវ Claude និងក្រេឌីត Higgsfield · ៧:៣០ ព្រឹក – ៥:០០ ល្ងាច · ភោជនីយដ្ឋានរំចង់</span><span class="en">Both courses: $149 for the first 10 students (was $499) · includes a Claude subscription + Higgsfield credits · 7:30 AM – 5:00 PM · Rumchong Restaurant</span></p>
+    </div>
+  </section>
+
   <!-- CALL SHEET + TICKET -->
   <section class="book" id="price">
     <div class="wrap book-grid">
@@ -725,8 +785,8 @@ h1 .en,h2 .en{font-family:var(--serif)!important;font-stretch:normal!important;f
         <dl class="sheet">
           <div class="sheet-row"><dt><span class="km">ម៉ោងសិក្សា</span><span class="en">Call time</span></dt><dd><span class="km">៧:៣០ ព្រឹក – ៥:០០ ល្ងាច</span><span class="en">7:30 AM – 5:00 PM</span><small><span class="km">មួយថ្ងៃពេញ</span><span class="en">One full day</span></small></dd></div>
           <div class="sheet-row"><dt><span class="km">ទីកន្លែង</span><span class="en">Location</span></dt><dd><a class="loc-link" href="https://www.facebook.com/share/1FKMSLQNVe/?mibextid=wwXIfr" target="_blank" rel="noopener"><span class="km">ភោជនីយដ្ឋានរំចង់</span><span class="en">Rumchong Restaurant</span> ↗</a></dd></div>
-          <div class="sheet-row"><dt><span class="km">ចំនួនសិស្ស</span><span class="en">Class size</span></dt><dd><span class="km">១២ នាក់ក្នុងមួយថ្នាក់</span><span class="en">12 students per class</span></dd></div>
-          <div class="sheet-row"><dt><span class="km">កាលវិភាគ</span><span class="en">Class dates</span></dt><dd class="gold"><span class="km">ថ្នាក់បន្ទាប់៖ ថ្ងៃសៅរ៍ ៥ ធ្នូ ២០២៦</span><span class="en">Next class: Saturday, 5 December 2026</span><small><span class="km">ថ្នាក់ ១៤ វិច្ឆិកា បានបញ្ចប់ហើយ</span><span class="en">The 14 November class is finished</span></small></dd></div>
+          <div class="sheet-row"><dt><span class="km">ចំនួនសិស្ស</span><span class="en">Class size</span></dt><dd><span class="km">ភាពយន្ត AI ១២ នាក់ · ទីផ្សារឌីជីថល ២០ នាក់</span><span class="en">AI Film 12 · Digital Marketing 20</span></dd></div>
+          <div class="sheet-row"><dt><span class="km">កាលវិភាគ</span><span class="en">Class dates</span></dt><dd class="gold"><span class="km">ភាពយន្ត AI៖ ថ្ងៃសៅរ៍ ៥ ធ្នូ ២០២៦</span><span class="en">AI Film: Saturday, 5 December 2026</span><span class="km" style="display:block">ទីផ្សារឌីជីថល៖ ថ្ងៃទី ១២ មករា ២០២៧</span><span class="en" style="display:block">Digital Marketing: 12 January 2027</span><small><span class="km">ថ្នាក់ ១៤ វិច្ឆិកា បានបញ្ចប់ហើយ</span><span class="en">The 14 November class is finished</span></small></dd></div>
           <div class="sheet-row"><dt><span class="km">ត្រូវយកមក</span><span class="en">Bring</span></dt><dd><span class="km">អ៊ីមែល និងកុំព្យូទ័រយួរដៃ ឬ iPad</span><span class="en">An email, and a laptop or iPad</span></dd></div>
           <div class="sheet-row"><dt><span class="km">គណនី AI</span><span class="en">AI accounts</span></dt><dd><span class="km">មិនចាំបាច់មានមុន</span><span class="en">Not needed beforehand</span><small><span class="km">យើងបង្កើតជាមួយគ្នាក្នុងថ្នាក់</span><span class="en">We create them together in class</span></small></dd></div>
         </dl>
@@ -748,29 +808,40 @@ h1 .en,h2 .en{font-family:var(--serif)!important;font-stretch:normal!important;f
     </div>
   </section>
 
-  <!-- DIRECTED BY -->
-  <section class="teacher" id="teacher">
-    <div class="wrap teacher-grid">
-      <div class="portrait"><img src="img/teacher.webp" alt="Ung Sambath in his office under the Master AI Film with Claude sign" width="1536" height="1024" loading="lazy"></div>
-      <div>
-        <div class="directed"><span class="km">ដឹកនាំ និងបង្រៀនដោយ</span><span class="en">Directed and taught by</span></div>
-        <h2><span class="km">អ៊ុង សម្បត្តិ</span><span class="en">Ung Sambath</span></h2>
-        <p class="role"><span class="km">អ្នកបង្កើត ONE LAST TIME · ម្ចាស់ភោជនីយដ្ឋានរំចង់</span><span class="en">Creator of ONE LAST TIME · Owner of Rumchong Restaurant</span></p>
-        <a class="owner-card" href="https://www.facebook.com/share/1FKMSLQNVe/?mibextid=wwXIfr" target="_blank" rel="noopener">
-          <span class="oc-badge">1994</span>
-          <span class="oc-text"><b><span class="km">ម្ចាស់ភោជនីយដ្ឋានរំចង់</span><span class="en">Owner of Rumchong Restaurant</span></b><small><span class="km">ភោជនីយដ្ឋានគ្រួសារ ដែលបើកតាំងពីឆ្នាំ ១៩៩៤ · ថ្នាក់រៀនធ្វើនៅទីនោះ</span><span class="en">A family restaurant open since 1994 · the class is held there</span></small></span>
-          <span class="oc-fb"><svg class="fb-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg><span class="km">មើលទំព័រ Facebook</span><span class="en">See on Facebook</span> ↗</span>
-        </a>
-        <div class="bio">
-          <p><span class="km">លោក សម្បត្តិ ជាម្ចាស់ភោជនីយដ្ឋានរំចង់ ដែលបើកតាំងពីឆ្នាំ ១៩៩៤។ លោកបានបង្កើតភាពយន្ត ONE LAST TIME ដែលជារឿងហ្សុំប៊ីនៅភ្នំពេញ ឆ្នាំ ២០៤៤ ដោយប្រើ AI ទាំងស្រុង។</span><span class="en">Sambath runs Rumchong Restaurant, open since 1994. He made ONE LAST TIME, a zombie film set in Phnom Penh in 2044, entirely with AI.</span></p>
-          <p><span class="km">ឥឡូវនេះ លោកបង្រៀនអ្នកចាប់ផ្ដើមដំបូង ឲ្យធ្វើបានដូចគ្នា ដោយពន្យល់ជាភាសាងាយៗ មួយជំហានម្ដងៗ។ ច្បាប់របស់លោកគឺ៖ ស្រមៃជាមុនសិន បន្ទាប់មកបង្កើតវាជាមួយ Claude។</span><span class="en">Now he teaches beginners to do the same, in plain words and one step at a time. His rule: imagine it first, then build it with Claude.</span></p>
+  <!-- MEET YOUR TRAINERS -->
+  <section class="trainers" id="teacher">
+    <div class="wrap">
+      <div class="label"><span class="km">គ្រូបង្វឹករបស់អ្នក</span><span class="en">Meet your trainers</span></div>
+      <h2 style="margin-top:18px"><span class="km">រៀនជាមួយអ្នកជំនាញ ៣ រូប</span><span class="en">Learn from three experts.</span></h2>
+    </div>
+    <div class="wrap tr-grid">
+      <article class="tr-card" style="--d:0s">
+        <div class="tr-stage"><div class="tr-halo"></div><div class="tr-ring" aria-hidden="true"><span class="tr-tile" style="--i:0"><b>Claude</b></span><span class="tr-tile" style="--i:1"><b>Higgsfield</b></span><span class="tr-tile" style="--i:2"><b>Seedance</b></span><span class="tr-tile" style="--i:3"><b>Nano Banana</b></span><span class="tr-tile" style="--i:4"><b>AI Video</b></span><span class="tr-tile" style="--i:5"><b>CapCut</b></span><span class="tr-tile" style="--i:6"><b>Story</b></span><span class="tr-tile" style="--i:7"><b>Prompts</b></span></div><img src="img/trainer-sambath.webp" alt="Ung Sambath in a grey suit adjusting his watch" width="720" height="900" loading="lazy"></div>
+        <div class="tr-info">
+          <h3><span class="km">អ៊ុង សម្បត្តិ</span><span class="en">Ung Sambath</span></h3>
+          <p class="tr-role"><span class="km">សាស្ត្រាចារ្យ AI នៅ NUM · អ្នកជំនាញផលិតភាពយន្តជាមួយ AI</span><span class="en">AI Professor at NUM · AI Filmmaking Specialist</span></p>
+          <ul class="tr-list"><li><span class="km">អ្នកបង្កើតភាពយន្ត ONE LAST TIME និង ការកូរសមុទ្រទឹកដោះ ១០០% ជាមួយ AI</span><span class="en">Made ONE LAST TIME and Churning of the Ocean of Milk 100% with AI</span></li><li><span class="km">ម្ចាស់ភោជនីយដ្ឋានរំចង់ (តាំងពីឆ្នាំ ១៩៩៤)</span><span class="en">Owner of Rumchong Restaurant (since 1994)</span></li></ul>
+          <div class="tr-tags"><span class="tr-tag"><span class="km">ភាពយន្ត AI</span><span class="en">AI Film</span></span><span class="tr-tag"><span class="km">ទីផ្សារឌីជីថល</span><span class="en">Digital Marketing</span></span></div>
         </div>
-        <div class="facts">
-          <div><b>100%</b><span><span class="km">ភាពយន្ត AI</span><span class="en">AI-made film</span></span></div>
-          <div><b><span class="km">១</span><span class="en">1</span></b><span><span class="km">ថ្ងៃប៉ុណ្ណោះ</span><span class="en">day to learn</span></span></div>
-          <div><b><span class="km">១២</span><span class="en">12</span></b><span><span class="km">សិស្សក្នុងមួយថ្នាក់</span><span class="en">students per class</span></span></div>
+      </article>
+      <article class="tr-card" style="--d:-6s">
+        <div class="tr-stage"><div class="tr-halo"></div><div class="tr-ring" aria-hidden="true"><span class="tr-tile" style="--i:0"><b>Mindset</b></span><span class="tr-tile" style="--i:1"><b>Leadership</b></span><span class="tr-tile" style="--i:2"><b>Speaking</b></span><span class="tr-tile" style="--i:3"><b>Confidence</b></span><span class="tr-tile" style="--i:4"><b>Goals</b></span><span class="tr-tile" style="--i:5"><b>Habits</b></span><span class="tr-tile" style="--i:6"><b>Focus</b></span><span class="tr-tile" style="--i:7"><b>Growth</b></span></div><img src="img/trainer-leo.webp" alt="Leo SAN in a navy suit" width="720" height="900" loading="lazy"></div>
+        <div class="tr-info">
+          <h3><span class="km">Leo SAN</span><span class="en">Leo SAN</span></h3>
+          <p class="tr-role"><span class="km">គ្រូបង្វឹកផ្នត់គំនិត ភាពជាអ្នកដឹកនាំ និងការនិយាយជាសាធារណៈ</span><span class="en">Mindset · Leadership · Public Speaking</span></p>
+          <ul class="tr-list"><li>Maxwell Leadership · Certified Leadership Trainer</li><li>SiMDARA Academy · Certified Trainer</li><li><span class="km">អតីតប្រធានបណ្តុះបណ្តាលថ្នាក់ជាតិ BNI Cambodia</span><span class="en">Former National Head of Training, BNI Cambodia</span></li><li><span class="km">បទពិសោធន៍ជាង ១០ ឆ្នាំ</span><span class="en">10+ years in personal development</span></li></ul>
+          <div class="tr-tags"><span class="tr-tag"><span class="km">ភាពយន្ត AI</span><span class="en">AI Film</span></span></div>
         </div>
-      </div>
+      </article>
+      <article class="tr-card" style="--d:-12s">
+        <div class="tr-stage"><div class="tr-halo"></div><div class="tr-ring" aria-hidden="true"><span class="tr-tile" style="--i:0"><b>Brand Story</b></span><span class="tr-tile" style="--i:1"><b>Facebook Ads</b></span><span class="tr-tile" style="--i:2"><b>TikTok</b></span><span class="tr-tile" style="--i:3"><b>Closing Sales</b></span><span class="tr-tile" style="--i:4"><b>People Insight</b></span><span class="tr-tile" style="--i:5"><b>Content</b></span><span class="tr-tile" style="--i:6"><b>Funnels</b></span><span class="tr-tile" style="--i:7"><b>Leads</b></span></div><img src="img/trainer-samath.webp" alt="Sam Ath SOK in a black suit" width="720" height="900" loading="lazy"></div>
+        <div class="tr-info">
+          <h3><span class="km">សុខ សំអាត</span><span class="en">Sam Ath SOK</span></h3>
+          <p class="tr-role"><span class="km">អ្នកយុទ្ធសាស្ត្រ People Insight និង Brand Story</span><span class="en">People Insight & Brand Story Strategist</span></p>
+          <ul class="tr-list"><li><span class="km">ស្ថាបនិក និងនាយកប្រតិបត្តិ Yoopec</span><span class="en">Founder &amp; CEO, Yoopec</span></li><li><span class="km">អតីតនាយកម៉ាកយីហោថ្នាក់ជាតិ BNI Cambodia · BNI Certified Trainer</span><span class="en">Former National Branding Director, BNI Cambodia · BNI Certified Trainer</span></li><li><span class="km">សមាជិកក្រុមប្រឹក្សាភិបាល ARTDO International</span><span class="en">BOD Member, ARTDO International</span></li><li><span class="km">បណ្តុះបណ្តាលអ្នកដឹកនាំ ៥,០០០+ · អ្នកតាមដាន ២០០K+ · ការមើល ២២M+</span><span class="en">5,000+ leaders trained · 200K+ followers · 22M+ views</span></li></ul>
+          <div class="tr-tags"><span class="tr-tag"><span class="km">ទីផ្សារឌីជីថល</span><span class="en">Digital Marketing</span></span></div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -848,7 +919,7 @@ h1 .en,h2 .en{font-family:var(--serif)!important;font-stretch:normal!important;f
             </select>
           </div>
           <div class="field">
-            <label for="f-class"><span class="km">តើអ្នកចង់ចូលរៀនថ្នាក់ណា?</span><span class="en">Which class do you want to join?</span></label>
+            <label for="f-class"><span class="km">តើអ្នកចង់ចូលរៀនវគ្គណា?</span><span class="en">Which course and date?</span></label>
             <select id="f-class" name="class">
               <option value="" data-wait="1">Waiting list · next class (date TBA) · បញ្ជីរង់ចាំ</option>
             </select>
@@ -987,8 +1058,9 @@ h1 .en,h2 .en{font-family:var(--serif)!important;font-stretch:normal!important;f
     var first=null;
     open.forEach(function(c){
       var o=document.createElement('option');o.value=c.name;o.dataset.date=c.date;
-      if(c.left>0){o.textContent=c.date+' · '+c.left+' seats left · នៅសល់ '+c.left+' កន្លែង';if(!first)first=o}
-      else{o.textContent=c.date+' · FULL – join waiting list · ពេញ – ចូលបញ្ជីរង់ចាំ';o.dataset.wait='1'}
+      var mk=/market/i.test(c.name);o.dataset.course=mk?'marketing':'film';var cn=mk?'Digital Marketing · ទីផ្សារឌីជីថល':'AI Film · ភាពយន្ត AI';
+      if(c.left>0){o.textContent=cn+' · '+c.date+' · '+c.left+' seats left · នៅសល់ '+c.left+' កន្លែង';if(!first)first=o}
+      else{o.textContent=cn+' · '+c.date+' · FULL – join waiting list · ពេញ – ចូលបញ្ជីរង់ចាំ';o.dataset.wait='1'}
       sel.appendChild(o);
     });
     var wl=sel.querySelector('option[value=""]');if(wl){sel.appendChild(wl);wl.textContent='Not sure yet – waiting list · មិនទាន់ប្រាកដ – បញ្ជីរង់ចាំ'}
@@ -1263,4 +1335,14 @@ async function start(){
     renderer.render(scene,cam)})(t0);
 }
 }
+</script>
+
+<script>
+/* trainers: gentle 3D tilt that follows the mouse */
+(function(){var cards=[].slice.call(document.querySelectorAll('.tr-stage'));if(!cards.length||matchMedia('(hover:none)').matches)return;
+cards.forEach(function(st){st.addEventListener('pointermove',function(e){var r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;st.style.setProperty('--ry',(x*14).toFixed(1)+'deg');st.style.setProperty('--rx',(-y*10).toFixed(1)+'deg')});
+st.addEventListener('pointerleave',function(){st.style.setProperty('--ry','0deg');st.style.setProperty('--rx','0deg')})})})();
+/* course buttons pick the right course in the form */
+(function(){document.addEventListener('click',function(e){var b=e.target.closest('[data-course]');if(!b||b.tagName==='OPTION')return;var sel=document.getElementById('f-class');if(!sel)return;
+var o=[].slice.call(sel.options).find(function(x){return x.dataset.course===b.dataset.course&&!x.dataset.wait})||[].slice.call(sel.options).find(function(x){return x.dataset.course===b.dataset.course});if(o){sel.value=o.value;sel.dispatchEvent(new Event('change'))}})})();
 </script>
