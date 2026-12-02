@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="km">
 <head>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Master AI Film with Claude</title>
@@ -510,6 +512,10 @@ h1 .en,h2 .en{font-family:var(--serif)!important;font-stretch:normal!important;f
 .r3-layer{filter:brightness(.28) sepia(1) saturate(2.4) hue-rotate(-8deg)}
 .r3-glint{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(img/clap-open.webp) center/contain no-repeat;mask:url(img/clap-open.webp) center/contain no-repeat;background:linear-gradient(110deg,transparent 35%,rgba(255,244,210,.55) 48%,transparent 60%);background-size:260% 100%;background-position:var(--gl,120%) 0;mix-blend-mode:screen}
 @media(max-width:760px){.r3-logo{width:96px}}
+
+/* real 3D gold clapperboard (WebGL); the photo stays as the fallback */
+.r3-3d{position:absolute;left:50%;top:50%;width:225%;aspect-ratio:1;translate:-50% -50%;pointer-events:none;opacity:0;transition:opacity .6s}
+.r3-logo.has3d .r3-3d{opacity:1}.r3-logo.has3d .r3-spin{opacity:0}
 </style>
 
 <header class="top">
@@ -648,7 +654,7 @@ h1 .en,h2 .en{font-family:var(--serif)!important;font-stretch:normal!important;f
         <h2><span class="km">ពីគំនិតមួយ ទៅជាភាពយន្តមួយ ក្នុង ៦ ជំហាន</span><span class="en">From one idea to a finished film in 6 steps.</span></h2>
       </div>
       <div class="reel3d" id="reel3d">
-        <div class="r3-spine" aria-hidden="true"><div class="r3-line"><i></i></div><div class="r3-logo"><div class="r3-spin"><div class="r3-front"><img class="r3-open" src="img/clap-open.webp" alt="" width="520" height="636" loading="lazy"><span class="r3-glint"></span><img class="r3-shut" src="img/clap-shut.webp" alt="" width="520" height="636" decoding="async"></div><div class="r3-back"><img src="img/clap-open.webp" alt="" width="520" height="636" loading="lazy"></div></div><div class="r3-glow"></div><div class="r3-halo"></div></div></div>
+        <div class="r3-spine" aria-hidden="true"><div class="r3-line"><i></i></div><div class="r3-logo"><div class="r3-spin"><div class="r3-front"><img class="r3-open" src="img/clap-open.webp" alt="" width="520" height="636" loading="lazy"><span class="r3-glint"></span><img class="r3-shut" src="img/clap-shut.webp" alt="" width="520" height="636" decoding="async"></div><div class="r3-back"><img src="img/clap-open.webp" alt="" width="520" height="636" loading="lazy"></div></div><div class="r3-glow"></div><canvas class="r3-3d" aria-hidden="true"></canvas><div class="r3-halo"></div></div></div>
         <article class="r3-step" data-side="left" style="--i:0"><span class="r3-dot"></span><figure class="r3-pic" tabindex="0" role="button" data-full="img/steps/step01.webp" aria-label="Open step 01 picture"><div class="r3-film"><img src="img/steps/step01.webp" alt="" loading="lazy" width="1600" height="860"></div><span class="rec">● REC</span><span class="tc">00:00:01:00</span><span class="view">⤢ VIEW</span></figure><div class="r3-text"><span class="n">01 / 06</span><h3><span class="km">រៀបចំគម្រោង</span><span class="en">Plan</span></h3><p><span class="km">គំនិតរបស់អ្នកក្លាយជារឿង និង ប្លង់ក្នុងសាច់រឿង។</span><span class="en">Your idea becomes a story and the shots in it.</span></p></div></article>
         <article class="r3-step" data-side="right" style="--i:1"><span class="r3-dot"></span><figure class="r3-pic" tabindex="0" role="button" data-full="img/steps/step02.webp" aria-label="Open step 02 picture"><div class="r3-film"><img src="img/steps/step02.webp" alt="" loading="lazy" width="1600" height="860"></div><span class="rec">● REC</span><span class="tc">00:00:02:00</span><span class="view">⤢ VIEW</span></figure><div class="r3-text"><span class="n">02 / 06</span><h3><span class="km">តួអង្គ និងទីកន្លែង</span><span class="en">Characters</span></h3><p><span class="km">របៀបបង្កើតតួអង្គ ទីកន្លែង និងវត្ថុក្នុងរឿង។</span><span class="en">How to create your characters, places and props.</span></p></div></article>
         <article class="r3-step" data-side="left" style="--i:2"><span class="r3-dot"></span><figure class="r3-pic" tabindex="0" role="button" data-full="img/steps/step03.webp" aria-label="Open step 03 picture"><div class="r3-film"><img src="img/steps/step03.webp" alt="" loading="lazy" width="1600" height="860"></div><span class="rec">● REC</span><span class="tc">00:00:03:00</span><span class="view">⤢ VIEW</span></figure><div class="r3-text"><span class="n">03 / 06</span><h3><span class="km">រូបភាពគន្លឹះ</span><span class="en">Key frames</span></h3><p><span class="km">រូបភាពដំបូង និងចុងក្រោយ នៃឈុតនីមួយៗ។</span><span class="en">The first and last picture of every shot.</span></p></div></article>
@@ -1012,7 +1018,7 @@ h1 .en,h2 .en{font-family:var(--serif)!important;font-stretch:normal!important;f
   /* each step slides in once, then stays */
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
     e.target.classList.add('on');io.unobserve(e.target);
-    if(logo){logo.classList.add('clap');setTimeout(function(){logo.classList.remove('clap')},220)}})},{rootMargin:'0px 0px -18% 0px',threshold:0.15});
+    if(logo){logo.classList.add('clap');logo.dispatchEvent(new Event('r3clap'));setTimeout(function(){logo.classList.remove('clap')},220)}})},{rootMargin:'0px 0px -18% 0px',threshold:0.15});
   steps.forEach(function(s){io.observe(s)});
   /* logo turn follows the scroll with easing, so it never jumps */
   var target=0,ry=0,run=false,vis=false;
@@ -1191,4 +1197,61 @@ h1 .en,h2 .en{font-family:var(--serif)!important;font-stretch:normal!important;f
   function u(){tk=false;var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'}
   addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(u)}},{passive:true});u();
 })();
+</script>
+
+<script type="module">
+/* 6 steps: real 3D gold clapperboard, loaded only when the section comes near; the photo stays as the fallback */
+{
+const box=document.getElementById('reel3d'),logo=box&&box.querySelector('.r3-logo'),cv=logo&&logo.querySelector('.r3-3d');
+const ok=cv&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})();
+if(ok){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();start().catch(()=>{})}},{rootMargin:'600px 0px'});io.observe(box)}
+async function start(){
+  const THREE=await import('three');
+  const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+  const {RoundedBoxGeometry}=await import('three/addons/geometries/RoundedBoxGeometry.js');
+  const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setClearColor(0,0);
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+  const scene=new THREE.Scene();const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(30,1,0.1,100);cam.position.set(0,0.3,15);
+  const gold=new THREE.MeshStandardMaterial({color:0xE8B04A,metalness:1,roughness:0.2,envMapIntensity:1.4});
+  const lacquer=new THREE.MeshPhysicalMaterial({color:0x040405,metalness:0.1,roughness:0.12,clearcoat:1,clearcoatRoughness:0.04});
+  const c=document.createElement('canvas');c.width=1024;c.height=128;const g=c.getContext('2d');g.fillStyle='#0a0a0b';g.fillRect(0,0,1024,128);g.fillStyle='#F6CB66';
+  for(let x=-200;x<1200;x+=170){g.beginPath();g.moveTo(x,128);g.lineTo(x+85,128);g.lineTo(x+155,0);g.lineTo(x+70,0);g.closePath();g.fill()}
+  const st=new THREE.CanvasTexture(c);st.colorSpace=THREE.SRGBColorSpace;st.anisotropy=8;
+  const stripe=new THREE.MeshStandardMaterial({map:st,metalness:1,roughness:0.18,envMapIntensity:1.7});
+  const W=4.2,H=2.7,D=0.24,clap=new THREE.Group();scene.add(clap);
+  clap.add(new THREE.Mesh(new RoundedBoxGeometry(W,H,D,4,0.12),gold));
+  clap.add(new THREE.Mesh(new RoundedBoxGeometry(W-0.16,H-0.16,D+0.03,4,0.08),lacquer));
+  const btn=new THREE.Group();btn.position.set(0.05,-0.05,D/2+0.03);clap.add(btn);
+  btn.add(new THREE.Mesh(new THREE.TorusGeometry(0.62,0.075,24,96),gold));
+  btn.add(new THREE.Mesh(new THREE.CircleGeometry(0.58,64),new THREE.MeshStandardMaterial({color:0x3a1a04,emissive:0xff8a1e,emissiveIntensity:1.1,roughness:0.15})));
+  const tri=new THREE.Shape();tri.moveTo(-0.18,-0.3);tri.lineTo(-0.18,0.3);tri.lineTo(0.32,0);tri.closePath();
+  const tm=new THREE.Mesh(new THREE.ExtrudeGeometry(tri,{depth:0.04,bevelEnabled:true,bevelSize:0.03,bevelThickness:0.02,bevelSegments:3}),new THREE.MeshStandardMaterial({color:0xffc56a,emissive:0xffb347,emissiveIntensity:2.6}));tm.position.z=0.01;btn.add(tm);
+  const glow=new THREE.PointLight(0xff9a33,1.6,1.6,2);glow.position.set(0,0,0.5);btn.add(glow);
+  const back=btn.clone();back.rotation.y=Math.PI;back.position.z=-(D/2+0.03);clap.add(back);
+  const barG=new RoundedBoxGeometry(W,0.5,D,3,0.05),mats=[gold,gold,gold,gold,stripe,stripe];
+  const bar=new THREE.Mesh(barG,mats);bar.position.set(0,H/2+0.3,0);clap.add(bar);
+  const pivot=new THREE.Group();pivot.position.set(-W/2+0.15,H/2+0.58,0);clap.add(pivot);
+  const stick=new THREE.Mesh(barG,mats);stick.position.set(W/2-0.15,0.27,0);pivot.add(stick);
+  const plate=new THREE.Mesh(new RoundedBoxGeometry(0.62,1.0,D+0.1,3,0.06),gold);plate.position.set(-W/2+0.25,H/2+0.42,0.02);clap.add(plate);
+  const rg=new THREE.SphereGeometry(0.07,24,16);[[-W/2+0.14,H/2+0.72],[-W/2+0.14,H/2+0.22],[-W/2+0.38,H/2+0.22]].forEach(p=>{[1,-1].forEach(sd=>{const r=new THREE.Mesh(rg,gold);r.position.set(p[0],p[1],sd*(D/2+0.08));clap.add(r)})});
+  clap.position.y=-0.35;
+  const key=new THREE.DirectionalLight(0xffe2b0,2.2);key.position.set(5,6,6);scene.add(key);
+  const rim=new THREE.DirectionalLight(0xffc870,2.5);rim.position.set(-6,4,-5);scene.add(rim);scene.add(new THREE.AmbientLight(0xffffff,0.15));
+  function size(){const r=cv.getBoundingClientRect();const w=Math.max(1,r.width);renderer.setSize(w,w,false);cam.aspect=1;cam.updateProjectionMatrix()}
+  size();addEventListener('resize',size);
+  let open=0.34,openT=0.34,rot=-0.4,vis=true;
+  logo.addEventListener('r3clap',()=>{openT=0;setTimeout(()=>openT=0.34,240)});
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting},{rootMargin:'200px 0px'}).observe(box);
+  logo.classList.add('has3d');
+  const t0=performance.now();
+  (function frame(now){requestAnimationFrame(frame);if(!vis)return;
+    const r=box.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.5-r.top)/Math.max(1,r.height)));
+    const target=-0.4+p*Math.PI*3;rot+=(target-rot)*0.08;const t=(now-t0)/1000;
+    clap.rotation.y=rot;clap.rotation.x=-0.08+Math.sin(t*0.6)*0.03;clap.position.y=-0.35+Math.sin(t*0.9)*0.06;
+    open+=(openT-open)*(openT<open?0.55:0.12);pivot.rotation.z=open;glow.intensity=1.5+Math.sin(t*2.2)*0.4;
+    renderer.render(scene,cam)})(t0);
+}
+}
 </script>
