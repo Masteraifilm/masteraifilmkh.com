@@ -516,6 +516,11 @@ h1 .en,h2 .en{font-family:var(--serif)!important;font-stretch:normal!important;f
 /* real 3D gold clapperboard (WebGL); the photo stays as the fallback */
 .r3-3d{position:absolute;left:50%;top:50%;width:225%;aspect-ratio:1;translate:-50% -50%;pointer-events:none;opacity:0;transition:opacity .6s}
 .r3-logo.has3d .r3-3d{opacity:1}.r3-logo.has3d .r3-spin{opacity:0}
+
+.reel-grid:has(.wide){max-width:1100px;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1.58fr);grid-template-rows:auto auto}
+.reel-grid:has(.wide) .reel:not(.wide){grid-row:span 2}
+.reel.wide video{aspect-ratio:16/9}
+@media(max-width:760px){.reel-grid:has(.wide){grid-template-columns:1fr}.reel-grid:has(.wide) .reel:not(.wide){grid-row:auto}}
 </style>
 
 <header class="top">
@@ -605,9 +610,13 @@ h1 .en,h2 .en{font-family:var(--serif)!important;font-stretch:normal!important;f
           <video src="video/master-ai-film-ad-v2.mp4" poster="video/master-ai-film-cover.webp" controls playsinline preload="none" width="720" height="1280"></video>
           <figcaption><b>MASTER AI FILM</b><span class="km">វីដេអូផ្សព្វផ្សាយវគ្គសិក្សា</span><span class="en">Course promo video</span></figcaption>
         </figure>
-        <figure class="reel">
-          <video src="video/different-experiences-v2.mp4" poster="video/different-experiences-cover.webp" controls playsinline preload="none" width="720" height="1280"></video>
-          <figcaption><b>DIFFERENT EXPERIENCES</b><span class="km">វីដេអូខ្លី បង្កើតដោយ AI</span><span class="en">AI short video</span></figcaption>
+        <figure class="reel wide">
+          <video src="video/velra-50k-ad.mp4" poster="video/velra-50k-cover.webp" controls playsinline preload="none" width="1280" height="720"></video>
+          <figcaption><b>THE 50K AD</b><span class="km">ពាណិជ្ជកម្មតម្លៃ 50K? បង្កើតបានដោយ AI</span><span class="en">A "50K" ad, made with AI</span></figcaption>
+        </figure>
+        <figure class="reel wide">
+          <video src="video/velra-shoes-ad.mp4" poster="video/velra-shoes-cover.webp" controls playsinline preload="none" width="1280" height="720"></video>
+          <figcaption><b>VELRA</b><span class="km">ពាណិជ្ជកម្មស្បែកជើងរត់ VELRA · រត់គ្មានដែនកំណត់</span><span class="en">VELRA running-shoe ad · Run Without Limits</span></figcaption>
         </figure>
       </div>
     </div>
