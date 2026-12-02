@@ -47,10 +47,11 @@ var MAF_API='https://script.google.com/macros/s/AKfycbweAhG9dk4ONNVjBIqixVHxssHL
   --line:rgba(244,241,234,.13);
   --paper:#F4F1EA;      /* logo text */
   --muted:#ABA79E;
-  --gold:#E2BF7E;       /* champagne gold (luxury theme) */
-  --gold-deep:#9C7637;
-  --gold-hi:#F5DFA8;
-  --gold-grad:linear-gradient(135deg,#F7E4B5 0%,#E2BF7E 42%,#B48A4A 100%);
+  --gold:#D9AE52;       /* metallic gold (luxury theme) */
+  --gold-deep:#8E6420;
+  --gold-hi:#FFF1BF;
+  --gold-grad:linear-gradient(120deg,#7A5418 0%,#C9973F 16%,#F9E7A6 34%,#D4A548 50%,#8E6420 66%,#E3BF66 84%,#FFF1BF 100%);
+  --gold-foil:linear-gradient(175deg,#FFF3C8 0%,#F2D27E 28%,#C9973F 52%,#8E6420 62%,#E8C46A 80%,#FFF1BF 100%);
   --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
   --on-gold:#0E0F12;
   --display:"Archivo","Arial Narrow",Arial,sans-serif;
@@ -92,8 +93,8 @@ section{padding-block:clamp(72px,10vw,128px)}
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 15px/1 var(--body);font-stretch:112%;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;padding:16px 24px;border-radius:6px;border:1px solid transparent;cursor:pointer;transition:transform .2s ease,box-shadow .25s ease,background .2s}
 .btn .km{font-size:15px;font-weight:700}
-.btn-gold{background:var(--gold-grad);color:var(--on-gold);box-shadow:0 0 0 rgba(226,191,126,0)}
-.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 34px -8px rgba(226,191,126,.55)}
+.btn-gold{background:var(--gold-grad);color:var(--on-gold);box-shadow:0 0 0 rgba(217,174,82,0)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 34px -8px rgba(217,174,82,.55)}
 .btn-ghost{background:transparent;color:var(--paper);border-color:var(--line)}
 .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
 
@@ -140,10 +141,10 @@ section{padding-block:clamp(72px,10vw,128px)}
 .show-text{display:grid;gap:22px;min-width:0}
 .stamp{display:inline-flex;align-items:baseline;gap:10px;font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(46px,7vw,84px);color:var(--gold);line-height:1}
 .stamp small{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.16em;color:var(--muted)}
-.film2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:44px;padding-top:36px;border-top:1px solid rgba(226,191,126,.25)}
+.film2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:44px;padding-top:36px;border-top:1px solid rgba(217,174,82,.25)}
 .film2 .yt-fig{margin:0;border-radius:6px;overflow:hidden;background:var(--ink-3);position:relative}
 .film2 .yt-fig img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
-.film2 .num{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--gold,#E2BF7E)}
+.film2 .num{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--gold,#D9AE52)}
 .film2 .yt-play{left:86%;top:30%}
 .film2 h3{margin:6px 0 10px;font-size:clamp(24px,3vw,34px);line-height:1.15}
 @media(max-width:760px){.film2{grid-template-columns:1fr;gap:18px}}
@@ -210,7 +211,7 @@ section{padding-block:clamp(72px,10vw,128px)}
 .lessons-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .card{background:var(--ink-2);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;transition:border-color .25s,transform .25s}
-.card:hover{border-color:rgba(226,191,126,.55);transform:translateY(-4px)}
+.card:hover{border-color:rgba(217,174,82,.55);transform:translateY(-4px)}
 .card img{width:100%;aspect-ratio:3/2;object-fit:cover}
 .card-body{padding:24px;display:grid;gap:12px;align-content:start}
 .card .tag{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
@@ -288,7 +289,7 @@ form{display:grid;gap:18px}
 .field label{font-size:14px;font-weight:600}
 .field label small{color:var(--muted);font-weight:400}
 input,select{font:inherit;font-size:16px;color:var(--paper);background:var(--ink);border:1px solid var(--line);border-radius:6px;padding:14px 14px;width:100%}
-input:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(226,191,126,.2)}
+input:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,174,82,.2)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media (max-width:560px){.two{grid-template-columns:1fr}}
 .err{color:#FF9B85;font-size:14px}
@@ -365,7 +366,7 @@ footer img{height:30px;width:auto;margin:0 auto 18px;opacity:.9}
 footer small{color:var(--muted);font-size:13px}
 
 /* ===== SCROLL ANIMATION ===== */
-.progress{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:3px;z-index:70;background:var(--gold-grad);transform-origin:0 50%;transform:scaleX(0);box-shadow:0 0 12px rgba(226,191,126,.7);pointer-events:none}
+.progress{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:3px;z-index:70;background:var(--gold-grad);transform-origin:0 50%;transform:scaleX(0);box-shadow:0 0 12px rgba(217,174,82,.7);pointer-events:none}
 
 /* both levels: fade + rise */
 .js-anim .rv{opacity:0;transform:translateY(30px);transition:opacity .8s ease var(--d,0ms),transform 1s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
@@ -393,15 +394,15 @@ footer small{color:var(--muted);font-size:13px}
 .r3-layer{display:block;transform:translateZ(var(--z))}
 .r3-front .stick{transform-box:view-box;transform-origin:30px 66px;transform:rotate(-20deg);transition:transform .18s cubic-bezier(.5,0,.9,.4)}
 .r3-logo.clap .r3-front .stick{transform:rotate(0deg)}
-.r3-glow{position:absolute;inset:-45%;background:radial-gradient(circle,rgba(232,170,80,.30),rgba(226,191,126,.08) 45%,transparent 66%);z-index:-2}
-.r3-halo{position:absolute;inset:-22%;border-radius:50%;border:2px solid rgba(240,214,160,.85);box-shadow:0 0 18px rgba(226,191,126,.55),inset 0 0 18px rgba(226,191,126,.35);z-index:-1;animation:halo 3.6s ease-in-out infinite}
-.r3-logo.clap .r3-halo{box-shadow:0 0 34px rgba(245,215,150,.9),inset 0 0 26px rgba(226,191,126,.6)}
+.r3-glow{position:absolute;inset:-45%;background:radial-gradient(circle,rgba(232,170,80,.30),rgba(217,174,82,.08) 45%,transparent 66%);z-index:-2}
+.r3-halo{position:absolute;inset:-22%;border-radius:50%;border:2px solid rgba(240,214,160,.85);box-shadow:0 0 18px rgba(217,174,82,.55),inset 0 0 18px rgba(217,174,82,.35);z-index:-1;animation:halo 3.6s ease-in-out infinite}
+.r3-logo.clap .r3-halo{box-shadow:0 0 34px rgba(245,215,150,.9),inset 0 0 26px rgba(217,174,82,.6)}
 @keyframes halo{50%{opacity:.6;transform:scale(1.03)}}
-.r3-reel{position:absolute;left:-30%;right:-30%;width:160%;bottom:-26%;height:auto;z-index:-1;filter:drop-shadow(0 0 6px rgba(226,191,126,.4))}
+.r3-reel{position:absolute;left:-30%;right:-30%;width:160%;bottom:-26%;height:auto;z-index:-1;filter:drop-shadow(0 0 6px rgba(217,174,82,.4))}
 .r3-step{position:relative;grid-row:calc(var(--i)*1 + 1)/span 2;align-self:start;margin-bottom:40px}
 .r3-step[data-side="left"]{grid-column:1}
 .r3-step[data-side="right"]{grid-column:3}
-.r3-dot{position:absolute;top:calc(50% - 7px);width:14px;height:14px;border-radius:50%;background:var(--ink,#0e0f12);border:2px solid var(--gold);box-shadow:0 0 0 5px rgba(226,191,126,.12)}
+.r3-dot{position:absolute;top:calc(50% - 7px);width:14px;height:14px;border-radius:50%;background:var(--ink,#0e0f12);border:2px solid var(--gold);box-shadow:0 0 0 5px rgba(217,174,82,.12)}
 .r3-step[data-side="left"] .r3-dot{right:-107px}
 .r3-step[data-side="right"] .r3-dot{left:-107px}
 .r3-text{padding:18px 4px 0}
@@ -473,7 +474,7 @@ footer small{color:var(--muted);font-size:13px}
 #learn.pinned .steps li{width:330px;min-height:250px;padding:30px 28px;transition:background .4s,transform .4s,box-shadow .4s}
 #learn.pinned .steps li h3{font-size:26px}
 #learn.pinned .steps li .n{font-size:15px}
-#learn.pinned .steps li.on{background:var(--gold-grad);transform:translateY(-8px);box-shadow:0 18px 50px -12px rgba(226,191,126,.5)}
+#learn.pinned .steps li.on{background:var(--gold-grad);transform:translateY(-8px);box-shadow:0 18px 50px -12px rgba(217,174,82,.5)}
 #learn.pinned .steps li.on .n,#learn.pinned .steps li.on h3,#learn.pinned .steps li.on p{color:var(--on-gold)}
 #learn.pinned .steps li.past{background:#2A2318}
 .strip-count{font-family:var(--mono);font-size:13px;color:var(--muted);letter-spacing:.14em;margin-top:18px}
@@ -491,7 +492,15 @@ footer small{color:var(--muted);font-size:13px}
 h1 .en,h2 .en{font-family:var(--serif)!important;font-stretch:normal!important;font-weight:600!important;letter-spacing:-.005em!important;text-transform:none}
 .now{font-family:var(--serif)!important;font-stretch:normal!important;font-weight:700!important;letter-spacing:-.01em!important}
 .btn-gold{border:1px solid rgba(255,240,205,.55)}
-::selection{background:rgba(226,191,126,.35)}
+::selection{background:rgba(217,174,82,.35)}
+
+/* metallic gold: foil text and a slow light sweep */
+.hero h1 em .w,.stamp,.credits .n.you,.now{background:var(--gold-foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ticket .now{background:linear-gradient(175deg,#3A2608,#0E0F12 60%,#4A3210);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn-gold,.ticket,.progress,#learn.pinned .steps li.on{background-size:240% 100%!important;animation:sheen 7s ease-in-out infinite}
+@keyframes sheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.btn-gold{text-shadow:0 1px 0 rgba(255,245,215,.35);box-shadow:inset 0 1px 0 rgba(255,250,230,.6),inset 0 -1px 0 rgba(90,60,15,.45)}
+.ticket{box-shadow:0 30px 80px -30px rgba(217,174,82,.45),inset 0 1px 0 rgba(255,250,230,.7),inset 0 -2px 0 rgba(90,60,15,.4)}
 </style>
 
 <header class="top">
@@ -630,7 +639,7 @@ h1 .en,h2 .en{font-family:var(--serif)!important;font-stretch:normal!important;f
         <h2><span class="km">ពីគំនិតមួយ ទៅជាភាពយន្តមួយ ក្នុង ៦ ជំហាន</span><span class="en">From one idea to a finished film in 6 steps.</span></h2>
       </div>
       <div class="reel3d" id="reel3d">
-        <div class="r3-spine" aria-hidden="true"><div class="r3-line"><i></i></div><div class="r3-logo"><div class="r3-spin"><svg class="r3-front" viewBox="20 30 160 155" aria-hidden="true"><defs><linearGradient id="gg-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8E6B8"/><stop offset=".45" stop-color="#E2BF7E"/><stop offset=".8" stop-color="#9C7637"/><stop offset="1" stop-color="#EBCB8F"/></linearGradient><linearGradient id="gb-f" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#2C2D33"/><stop offset=".55" stop-color="#0C0C0F"/><stop offset="1" stop-color="#000"/></linearGradient><radialGradient id="gp-f" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="#FFD58C"/><stop offset=".5" stop-color="#E8902C"/><stop offset="1" stop-color="#3A1C05"/></radialGradient><pattern id="st-f" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="28" height="28" fill="#E2BF7E"/><rect x="14" width="14" height="28" fill="#0B0B0D"/></pattern></defs><rect x="26" y="92" width="148" height="86" rx="8" fill="url(#gb-f)" stroke="url(#gg-f)" stroke-width="3"/><path d="M34 98 L120 98 L60 172 L34 172 Z" fill="#fff" opacity=".05"/><circle cx="100" cy="135" r="25" fill="#140B03" stroke="url(#gg-f)" stroke-width="3.5"/><circle cx="100" cy="135" r="20" fill="url(#gp-f)"/><path d="M93 123.5 L93 146.5 L112.5 135 Z" fill="#FFE7B0" stroke="#FFE7B0" stroke-width="2" stroke-linejoin="round"/><rect x="26" y="70" width="148" height="18" rx="3" fill="url(#st-f)" stroke="url(#gg-f)" stroke-width="2.5"/><g class="stick"><rect x="26" y="46" width="148" height="18" rx="3" fill="url(#st-f)" stroke="url(#gg-f)" stroke-width="2.5"/></g><path d="M24 60 L44 60 L50 70 L50 90 L24 90 Z" fill="url(#gg-f)"/><circle cx="31" cy="67" r="3" fill="#7A5A28"/><circle cx="31" cy="82" r="3" fill="#7A5A28"/><circle cx="42" cy="82" r="3" fill="#7A5A28"/></svg><svg class="r3-back" viewBox="20 30 160 155" aria-hidden="true"><defs><linearGradient id="gg-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8E6B8"/><stop offset=".45" stop-color="#E2BF7E"/><stop offset=".8" stop-color="#9C7637"/><stop offset="1" stop-color="#EBCB8F"/></linearGradient><linearGradient id="gb-b" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#2C2D33"/><stop offset=".55" stop-color="#0C0C0F"/><stop offset="1" stop-color="#000"/></linearGradient><radialGradient id="gp-b" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="#FFD58C"/><stop offset=".5" stop-color="#E8902C"/><stop offset="1" stop-color="#3A1C05"/></radialGradient><pattern id="st-b" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="28" height="28" fill="#E2BF7E"/><rect x="14" width="14" height="28" fill="#0B0B0D"/></pattern></defs><rect x="26" y="92" width="148" height="86" rx="8" fill="url(#gb-b)" stroke="url(#gg-b)" stroke-width="3"/><path d="M34 98 L120 98 L60 172 L34 172 Z" fill="#fff" opacity=".05"/><circle cx="100" cy="135" r="25" fill="#140B03" stroke="url(#gg-b)" stroke-width="3.5"/><circle cx="100" cy="135" r="20" fill="url(#gp-b)"/><path d="M93 123.5 L93 146.5 L112.5 135 Z" fill="#FFE7B0" stroke="#FFE7B0" stroke-width="2" stroke-linejoin="round"/><rect x="26" y="70" width="148" height="18" rx="3" fill="url(#st-b)" stroke="url(#gg-b)" stroke-width="2.5"/><g class="stick"><rect x="26" y="46" width="148" height="18" rx="3" fill="url(#st-b)" stroke="url(#gg-b)" stroke-width="2.5"/></g><path d="M24 60 L44 60 L50 70 L50 90 L24 90 Z" fill="url(#gg-b)"/><circle cx="31" cy="67" r="3" fill="#7A5A28"/><circle cx="31" cy="82" r="3" fill="#7A5A28"/><circle cx="42" cy="82" r="3" fill="#7A5A28"/></svg></div><div class="r3-glow"></div><div class="r3-halo"></div><svg class="r3-reel" viewBox="0 0 200 60" aria-hidden="true"><path d="M8 40 C40 62 160 62 192 34" fill="none" stroke="#B88F4E" stroke-width="12" stroke-linecap="round" opacity=".85"/><path d="M8 40 C40 62 160 62 192 34" fill="none" stroke="#0E0F12" stroke-width="5" stroke-dasharray="4 7" opacity=".9"/></svg></div></div>
+        <div class="r3-spine" aria-hidden="true"><div class="r3-line"><i></i></div><div class="r3-logo"><div class="r3-spin"><svg class="r3-front" viewBox="20 30 160 155" aria-hidden="true"><defs><linearGradient id="gg-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3C8"/><stop offset=".45" stop-color="#D9AE52"/><stop offset=".72" stop-color="#7A5418"/><stop offset="1" stop-color="#F6DC93"/></linearGradient><linearGradient id="gb-f" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#2C2D33"/><stop offset=".55" stop-color="#0C0C0F"/><stop offset="1" stop-color="#000"/></linearGradient><radialGradient id="gp-f" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="#FFD58C"/><stop offset=".5" stop-color="#E8902C"/><stop offset="1" stop-color="#3A1C05"/></radialGradient><pattern id="st-f" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="28" height="28" fill="#D9AE52"/><rect x="14" width="14" height="28" fill="#0B0B0D"/></pattern></defs><rect x="26" y="92" width="148" height="86" rx="8" fill="url(#gb-f)" stroke="url(#gg-f)" stroke-width="3"/><path d="M34 98 L120 98 L60 172 L34 172 Z" fill="#fff" opacity=".05"/><circle cx="100" cy="135" r="25" fill="#140B03" stroke="url(#gg-f)" stroke-width="3.5"/><circle cx="100" cy="135" r="20" fill="url(#gp-f)"/><path d="M93 123.5 L93 146.5 L112.5 135 Z" fill="#FFE7B0" stroke="#FFE7B0" stroke-width="2" stroke-linejoin="round"/><rect x="26" y="70" width="148" height="18" rx="3" fill="url(#st-f)" stroke="url(#gg-f)" stroke-width="2.5"/><g class="stick"><rect x="26" y="46" width="148" height="18" rx="3" fill="url(#st-f)" stroke="url(#gg-f)" stroke-width="2.5"/></g><path d="M24 60 L44 60 L50 70 L50 90 L24 90 Z" fill="url(#gg-f)"/><circle cx="31" cy="67" r="3" fill="#7A5A28"/><circle cx="31" cy="82" r="3" fill="#7A5A28"/><circle cx="42" cy="82" r="3" fill="#7A5A28"/></svg><svg class="r3-back" viewBox="20 30 160 155" aria-hidden="true"><defs><linearGradient id="gg-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3C8"/><stop offset=".45" stop-color="#D9AE52"/><stop offset=".72" stop-color="#7A5418"/><stop offset="1" stop-color="#F6DC93"/></linearGradient><linearGradient id="gb-b" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#2C2D33"/><stop offset=".55" stop-color="#0C0C0F"/><stop offset="1" stop-color="#000"/></linearGradient><radialGradient id="gp-b" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="#FFD58C"/><stop offset=".5" stop-color="#E8902C"/><stop offset="1" stop-color="#3A1C05"/></radialGradient><pattern id="st-b" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="28" height="28" fill="#D9AE52"/><rect x="14" width="14" height="28" fill="#0B0B0D"/></pattern></defs><rect x="26" y="92" width="148" height="86" rx="8" fill="url(#gb-b)" stroke="url(#gg-b)" stroke-width="3"/><path d="M34 98 L120 98 L60 172 L34 172 Z" fill="#fff" opacity=".05"/><circle cx="100" cy="135" r="25" fill="#140B03" stroke="url(#gg-b)" stroke-width="3.5"/><circle cx="100" cy="135" r="20" fill="url(#gp-b)"/><path d="M93 123.5 L93 146.5 L112.5 135 Z" fill="#FFE7B0" stroke="#FFE7B0" stroke-width="2" stroke-linejoin="round"/><rect x="26" y="70" width="148" height="18" rx="3" fill="url(#st-b)" stroke="url(#gg-b)" stroke-width="2.5"/><g class="stick"><rect x="26" y="46" width="148" height="18" rx="3" fill="url(#st-b)" stroke="url(#gg-b)" stroke-width="2.5"/></g><path d="M24 60 L44 60 L50 70 L50 90 L24 90 Z" fill="url(#gg-b)"/><circle cx="31" cy="67" r="3" fill="#7A5A28"/><circle cx="31" cy="82" r="3" fill="#7A5A28"/><circle cx="42" cy="82" r="3" fill="#7A5A28"/></svg></div><div class="r3-glow"></div><div class="r3-halo"></div><svg class="r3-reel" viewBox="0 0 200 60" aria-hidden="true"><path d="M8 40 C40 62 160 62 192 34" fill="none" stroke="#B88F4E" stroke-width="12" stroke-linecap="round" opacity=".85"/><path d="M8 40 C40 62 160 62 192 34" fill="none" stroke="#0E0F12" stroke-width="5" stroke-dasharray="4 7" opacity=".9"/></svg></div></div>
         <article class="r3-step" data-side="left" style="--i:0"><span class="r3-dot"></span><figure class="r3-pic" tabindex="0" role="button" data-full="img/steps/step01.webp" aria-label="Open step 01 picture"><div class="r3-film"><img src="img/steps/step01.webp" alt="" loading="lazy" width="1600" height="860"></div><span class="rec">● REC</span><span class="tc">00:00:01:00</span><span class="view">⤢ VIEW</span></figure><div class="r3-text"><span class="n">01 / 06</span><h3><span class="km">រៀបចំគម្រោង</span><span class="en">Plan</span></h3><p><span class="km">គំនិតរបស់អ្នកក្លាយជារឿង និង ប្លង់ក្នុងសាច់រឿង។</span><span class="en">Your idea becomes a story and the shots in it.</span></p></div></article>
         <article class="r3-step" data-side="right" style="--i:1"><span class="r3-dot"></span><figure class="r3-pic" tabindex="0" role="button" data-full="img/steps/step02.webp" aria-label="Open step 02 picture"><div class="r3-film"><img src="img/steps/step02.webp" alt="" loading="lazy" width="1600" height="860"></div><span class="rec">● REC</span><span class="tc">00:00:02:00</span><span class="view">⤢ VIEW</span></figure><div class="r3-text"><span class="n">02 / 06</span><h3><span class="km">តួអង្គ និងទីកន្លែង</span><span class="en">Characters</span></h3><p><span class="km">របៀបបង្កើតតួអង្គ ទីកន្លែង និងវត្ថុក្នុងរឿង។</span><span class="en">How to create your characters, places and props.</span></p></div></article>
         <article class="r3-step" data-side="left" style="--i:2"><span class="r3-dot"></span><figure class="r3-pic" tabindex="0" role="button" data-full="img/steps/step03.webp" aria-label="Open step 03 picture"><div class="r3-film"><img src="img/steps/step03.webp" alt="" loading="lazy" width="1600" height="860"></div><span class="rec">● REC</span><span class="tc">00:00:03:00</span><span class="view">⤢ VIEW</span></figure><div class="r3-text"><span class="n">03 / 06</span><h3><span class="km">រូបភាពគន្លឹះ</span><span class="en">Key frames</span></h3><p><span class="km">រូបភាពដំបូង និងចុងក្រោយ នៃឈុតនីមួយៗ។</span><span class="en">The first and last picture of every shot.</span></p></div></article>
