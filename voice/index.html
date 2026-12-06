@@ -117,6 +117,9 @@ const save=()=>{try{localStorage.setItem('maf-voice-text',text.value)}catch(e){}
 text.addEventListener('input',save);
 
 let rec=null,listening=false,wantOn=false;
+const inApp=/FBAN|FBAV|FB_IAB|Instagram|Telegram|Line\/|; wv\)|Zalo|Messenger/i.test(navigator.userAgent);
+if(inApp){showWarn('អ្នកកំពុងបើកក្នុងកម្មវិធី (Telegram/Facebook)។ មីក្រូហ្វូនប្រហែលមិនដំណើរការទេ។ សូមចុច ⋮ ហើយជ្រើស "Open in Chrome"។','You opened this inside an app (Telegram/Facebook). The microphone may not work here. Tap ⋮ and choose "Open in Chrome".')}
+else if(isIOS){showWarn('នៅលើ iPhone ការនិយាយជាភាសាខ្មែរប្រហែលមិនដំណើរការទេ។ សូមប្រើទូរស័ព្ទ Android ឬកុំព្យូទ័រជាមួយ Chrome ឬមីក្រូហ្វូនរបស់ Gboard។','On iPhone, Khmer voice probably does not work. Please use an Android phone or a computer with Chrome, or the Gboard keyboard mic.')}
 if(!SR){
   mic.disabled=true;mic.style.opacity=.45;
   showWarn(isIOS?'iPhone មិនស្គាល់សំឡេងខ្មែរនៅទីនេះទេ។ សូមប្រើ Chrome លើទូរស័ព្ទ Android ឬកុំព្យូទ័រ ឬប្រើមីក្រូហ្វូនរបស់ក្តារចុច Gboard។':'កម្មវិធីរុករកនេះមិនគាំទ្រការនិយាយទៅជាអក្សរទេ។ សូមបើកក្នុង Google Chrome។',
@@ -146,11 +149,20 @@ if(!SR){
     mic.classList.remove('on');mic.setAttribute('aria-label','Start speaking Khmer');
     say('ចុចដើម្បីនិយាយបន្ត','Press to speak again');
   };
+  let startTimer=null;
+  rec.addEventListener('start',()=>{clearTimeout(startTimer)});
   mic.addEventListener('click',()=>{
     warn.classList.remove('show');
-    if(listening||wantOn){wantOn=false;rec.stop();return}
+    if(listening||wantOn){wantOn=false;try{rec.stop()}catch(e){}return}
     wantOn=true;
-    try{rec.start();mafEvent('voice_start')}catch(e){}
+    say('កំពុងបើកមីក្រូហ្វូន…','Opening the microphone…');
+    try{rec.start();mafEvent('voice_start')}
+    catch(e){wantOn=false;showWarn('មិនអាចបើកមីក្រូហ្វូនបានទេ ('+e.name+')។ សូមបើកទំព័រនេះក្នុង Chrome។','Could not open the microphone ('+e.name+'). Please open this page in Chrome.');return}
+    clearTimeout(startTimer);
+    startTimer=setTimeout(()=>{if(!listening){wantOn=false;try{rec.abort()}catch(e){}
+      showWarn('មីក្រូហ្វូនមិនឆ្លើយតបទេ។ ប្រសិនបើអ្នកបើកពី Telegram ឬ Facebook សូមចុច ⋮ ហើយជ្រើស "Open in Chrome"។ នៅលើ iPhone ភាសាខ្មែរមិនដំណើរការទេ។',
+               'The microphone did not respond. If you opened this from Telegram or Facebook, tap ⋮ and choose "Open in Chrome". On iPhone, Khmer voice does not work.');
+      say('សូមសាកម្តងទៀតក្នុង Chrome','Please try again in Chrome')}},4000);
   });
 }
 const fallback=s=>{text.focus();text.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}return ok};
