@@ -39,6 +39,7 @@ h1 .km{display:block;font-size:.72em;font-weight:700;color:var(--gold);margin-to
 #mic{width:132px;height:132px;border-radius:50%;border:0;cursor:pointer;background:var(--gold-grad);color:var(--ink);display:grid;place-items:center;box-shadow:0 10px 30px rgba(224,174,69,.25),inset 0 0 0 2px rgba(255,241,191,.6);transition:transform .15s}
 #mic svg{width:52px;height:52px}
 #mic:active{transform:scale(.96)}
+#mic.busy{opacity:.6;cursor:wait}
 #mic.on{background:var(--red);color:#fff;box-shadow:0 0 0 0 rgba(229,100,78,.6);animation:pulse 1.4s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(229,100,78,.55)}70%{box-shadow:0 0 0 22px rgba(229,100,78,0)}100%{box-shadow:0 0 0 0 rgba(229,100,78,0)}}
 #status{font-size:15px;text-align:center;min-height:2.6em;color:var(--muted)}
@@ -95,9 +96,9 @@ footer a{color:var(--gold)}
 
   <section class="how">
     <h2>How to use · <span class="km">របៀបប្រើ</span></h2>
-    <div class="step"><span class="n">1</span><p>Open this page in <b>Chrome</b> (Android phone or computer).<br><span class="km">បើកទំព័រនេះក្នុង Chrome (ទូរស័ព្ទ Android ឬកុំព្យូទ័រ)។</span></p></div>
+    <div class="step"><span class="n">1</span><p>Open this page in <b>Chrome</b> or <b>Safari</b>, on iPhone, Android or a computer.<br><span class="km">បើកទំព័រនេះក្នុង Chrome ឬ Safari លើ iPhone, Android ឬកុំព្យូទ័រ។</span></p></div>
     <div class="step"><span class="n">2</span><p>Press the gold mic. The first time, press <b>Allow</b> for the microphone.<br><span class="km">ចុចមីក្រូហ្វូនពណ៌មាស។ លើកដំបូង សូមចុច Allow ដើម្បីអនុញ្ញាតមីក្រូហ្វូន។</span></p></div>
-    <div class="step"><span class="n">3</span><p>Speak Khmer clearly. Press the mic again to stop. You can fix any word by typing.<br><span class="km">និយាយភាសាខ្មែរឲ្យច្បាស់។ ចុចម្តងទៀតដើម្បីឈប់។ អ្នកអាចកែពាក្យខុសដោយវាយបាន។</span></p></div>
+    <div class="step"><span class="n">3</span><p>Speak Khmer clearly, up to 1 minute. Press the mic again to stop, and wait 2–3 seconds for the text. You can fix any word by typing.<br><span class="km">និយាយភាសាខ្មែរឲ្យច្បាស់ មិនលើស ១ នាទី។ ចុចម្តងទៀតដើម្បីឈប់ ហើយរង់ចាំ ២–៣ វិនាទី។ អ្នកអាចកែពាក្យខុសដោយវាយបាន។</span></p></div>
     <div class="step"><span class="n">4</span><p>Press <b>Copy</b>, open Claude, paste and send. Claude replies in Khmer.<br><span class="km">ចុច Copy បើក Claude បិទភ្ជាប់ ហើយផ្ញើ។ Claude នឹងឆ្លើយជាភាសាខ្មែរ។</span></p></div>
   </section>
 
@@ -108,68 +109,87 @@ footer a{color:var(--gold)}
 {
 const $=id=>document.getElementById(id);
 const mic=$('mic'),status=$('status'),text=$('text'),live=$('live'),warn=$('warn'),copyBtn=$('copy');
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent)&&!/Chrome/.test(navigator.userAgent));
+const MAX=55, RATE=16000;
 const say=(km,en)=>{status.innerHTML='<span class="km">'+km+'</span><br>'+en};
 const showWarn=(km,en)=>{warn.innerHTML='<span class="km">'+km+'</span><br>'+en;warn.classList.add('show')};
 try{const saved=localStorage.getItem('maf-voice-text');if(saved)text.value=saved}catch(e){}
 const save=()=>{try{localStorage.setItem('maf-voice-text',text.value)}catch(e){}};
 text.addEventListener('input',save);
-
-let rec=null,listening=false,wantOn=false;
 const inApp=/FBAN|FBAV|FB_IAB|Instagram|Telegram|Line\/|; wv\)|Zalo|Messenger/i.test(navigator.userAgent);
-if(inApp){showWarn('អ្នកកំពុងបើកក្នុងកម្មវិធី (Telegram/Facebook)។ មីក្រូហ្វូនប្រហែលមិនដំណើរការទេ។ សូមចុច ⋮ ហើយជ្រើស "Open in Chrome"។','You opened this inside an app (Telegram/Facebook). The microphone may not work here. Tap ⋮ and choose "Open in Chrome".')}
-else if(isIOS){showWarn('នៅលើ iPhone ការនិយាយជាភាសាខ្មែរប្រហែលមិនដំណើរការទេ។ សូមប្រើទូរស័ព្ទ Android ឬកុំព្យូទ័រជាមួយ Chrome ឬមីក្រូហ្វូនរបស់ Gboard។','On iPhone, Khmer voice probably does not work. Please use an Android phone or a computer with Chrome, or the Gboard keyboard mic.')}
-if(!SR){
-  mic.disabled=true;mic.style.opacity=.45;
-  showWarn(isIOS?'iPhone មិនស្គាល់សំឡេងខ្មែរនៅទីនេះទេ។ សូមប្រើ Chrome លើទូរស័ព្ទ Android ឬកុំព្យូទ័រ ឬប្រើមីក្រូហ្វូនរបស់ក្តារចុច Gboard។':'កម្មវិធីរុករកនេះមិនគាំទ្រការនិយាយទៅជាអក្សរទេ។ សូមបើកក្នុង Google Chrome។',
-           isIOS?'iPhone cannot hear Khmer on this page. Please use Chrome on an Android phone or a computer, or the mic on the Gboard keyboard.':'This browser cannot turn speech into text. Please open this page in Google Chrome.');
-  say('មិនអាចប្រើបាន','Not available in this browser');
-}else{
-  rec=new SR();rec.lang='km-KH';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;
-  rec.onstart=()=>{listening=true;mic.classList.add('on');mic.setAttribute('aria-label','Stop');say('<b>កំពុងស្តាប់…</b> និយាយជាភាសាខ្មែរ','<b>Listening…</b> speak Khmer. Press again to stop.')};
-  rec.onresult=e=>{
-    let interim='';
-    for(let i=e.resultIndex;i<e.results.length;i++){
-      const r=e.results[i],t=r[0].transcript;
-      if(r.isFinal){const v=text.value;text.value=v+(v&&!/\s$/.test(v)?' ':'')+t.trim();save();text.scrollTop=text.scrollHeight}
-      else interim+=t;
-    }
-    live.textContent=interim;
-  };
-  rec.onerror=e=>{
-    if(e.error==='not-allowed'||e.error==='service-not-allowed'){wantOn=false;showWarn('សូមអនុញ្ញាតមីក្រូហ្វូន៖ ចុចរូបសោរនៅជាប់អាសយដ្ឋានទំព័រ ហើយជ្រើស Allow។','Please allow the microphone: tap the lock icon next to the page address and choose Allow.')}
-    else if(e.error==='language-not-supported'){wantOn=false;showWarn('ឧបករណ៍នេះមិនទាន់គាំទ្រភាសាខ្មែរទេ។ សូមសាក Chrome លើកុំព្យូទ័រ ឬទូរស័ព្ទ Android។','Khmer is not supported on this device. Please try Chrome on a computer or an Android phone.')}
-    else if(e.error==='network'){showWarn('មិនមានអ៊ីនធឺណិត។ ការស្គាល់សំឡេងត្រូវការអ៊ីនធឺណិត។','No internet. Voice typing needs an internet connection.');wantOn=false}
-    else if(e.error==='no-speech'){say('មិនឮសំឡេងទេ សូមនិយាយម្តងទៀត','No voice heard, please try again')}
-  };
-  rec.onend=()=>{
-    listening=false;live.textContent='';
-    if(wantOn){try{rec.start();return}catch(e){}}
-    mic.classList.remove('on');mic.setAttribute('aria-label','Start speaking Khmer');
-    say('ចុចដើម្បីនិយាយបន្ត','Press to speak again');
-  };
-  let startTimer=null;
-  rec.addEventListener('start',()=>{clearTimeout(startTimer)});
-  mic.addEventListener('click',()=>{
-    warn.classList.remove('show');
-    if(listening||wantOn){wantOn=false;try{rec.stop()}catch(e){}return}
-    wantOn=true;
-    say('កំពុងបើកមីក្រូហ្វូន…','Opening the microphone…');
-    try{rec.start();mafEvent('voice_start')}
-    catch(e){wantOn=false;showWarn('មិនអាចបើកមីក្រូហ្វូនបានទេ ('+e.name+')។ សូមបើកទំព័រនេះក្នុង Chrome។','Could not open the microphone ('+e.name+'). Please open this page in Chrome.');return}
-    clearTimeout(startTimer);
-    startTimer=setTimeout(()=>{if(!listening){wantOn=false;try{rec.abort()}catch(e){}
-      showWarn('មីក្រូហ្វូនមិនឆ្លើយតបទេ។ ប្រសិនបើអ្នកបើកពី Telegram ឬ Facebook សូមចុច ⋮ ហើយជ្រើស "Open in Chrome"។ នៅលើ iPhone ភាសាខ្មែរមិនដំណើរការទេ។',
-               'The microphone did not respond. If you opened this from Telegram or Facebook, tap ⋮ and choose "Open in Chrome". On iPhone, Khmer voice does not work.');
-      say('សូមសាកម្តងទៀតក្នុង Chrome','Please try again in Chrome')}},4000);
-  });
+if(inApp)showWarn('អ្នកកំពុងបើកក្នុងកម្មវិធី (Telegram/Facebook)។ ប្រសិនបើមីក្រូហ្វូនមិនដំណើរការ សូមចុច ⋮ ហើយជ្រើស "Open in Chrome" ឬ "Open in Safari"។','You opened this inside an app (Telegram/Facebook). If the mic does not work, tap ⋮ and choose "Open in Chrome" or "Open in Safari".');
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){mic.disabled=true;mic.style.opacity=.45;showWarn('កម្មវិធីរុករកនេះមិនអាចប្រើមីក្រូហ្វូនបានទេ។ សូមបើកក្នុង Chrome ឬ Safari។','This browser cannot use the microphone. Please open this page in Chrome or Safari.')}
+
+let ctx=null,stream=null,node=null,src=null,chunks=[],inRate=48000,recording=false,busy=false,timer=null,t0=0;
+function stopTracks(){try{node&&node.disconnect();src&&src.disconnect()}catch(e){}if(stream)stream.getTracks().forEach(t=>t.stop());stream=null}
+async function start(){
+  warn.classList.remove('show');
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+  }catch(e){
+    const iOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
+    if(e&&e.name==='NotAllowedError'){
+      iOS?showWarn('សូមអនុញ្ញាតមីក្រូហ្វូន៖ បើក Settings → Chrome (ឬ Safari) → បើក Microphone ហើយផ្ទុកទំព័រឡើងវិញ។','Please allow the microphone: open iPhone Settings → Chrome (or Safari) → turn on Microphone, then reload this page.')
+         :showWarn('សូមអនុញ្ញាតមីក្រូហ្វូន៖ ចុចរូបនៅខាងឆ្វេងអាសយដ្ឋានទំព័រ → Permissions → Microphone → Allow ហើយផ្ទុកទំព័រឡើងវិញ។','Please allow the microphone: tap the icon left of the page address → Permissions → Microphone → Allow, then reload.');
+    }else showWarn('មិនអាចបើកមីក្រូហ្វូនបានទេ ('+(e&&e.name)+')។','Could not open the microphone ('+(e&&e.name)+').');
+    say('ចុចដើម្បីសាកម្តងទៀត','Press to try again');return;
+  }
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!ctx)ctx=new AC();
+  if(ctx.state==='suspended')await ctx.resume();
+  inRate=ctx.sampleRate;chunks=[];
+  src=ctx.createMediaStreamSource(stream);
+  node=ctx.createScriptProcessor(4096,1,1);
+  node.onaudioprocess=e=>{if(recording)chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)))};
+  src.connect(node);node.connect(ctx.destination);
+  recording=true;t0=Date.now();mic.classList.add('on');mic.setAttribute('aria-label','Stop');
+  const tick=()=>{const s=Math.floor((Date.now()-t0)/1000);say('<b>កំពុងថត… '+s+' / '+MAX+' វិនាទី</b> ចុចម្តងទៀតដើម្បីឈប់','<b>Recording… '+s+' / '+MAX+' s</b> Press again to stop');if(s>=MAX)stop()};
+  tick();timer=setInterval(tick,250);
+  mafEvent('voice_start');
 }
-const fallback=s=>{text.focus();text.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}return ok};
+function toPCM16(){
+  let len=0;chunks.forEach(c=>len+=c.length);
+  const all=new Float32Array(len);let o=0;chunks.forEach(c=>{all.set(c,o);o+=c.length});
+  const ratio=inRate/RATE,outLen=Math.floor(all.length/ratio),out=new Int16Array(outLen);
+  for(let i=0;i<outLen;i++){
+    const a=Math.floor(i*ratio),b=Math.min(all.length,Math.floor((i+1)*ratio));let sum=0,n=0;
+    for(let j=a;j<b;j++){sum+=all[j];n++}
+    let v=n?sum/n:0;v=Math.max(-1,Math.min(1,v));out[i]=v<0?v*0x8000:v*0x7FFF;
+  }
+  return out;
+}
+function b64(int16){const u=new Uint8Array(int16.buffer);let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)}
+async function stop(){
+  if(!recording)return;
+  recording=false;clearInterval(timer);mic.classList.remove('on');stopTracks();
+  const secs=(Date.now()-t0)/1000;
+  if(secs<0.8){say('ខ្លីពេក សូមចុច ហើយនិយាយម្តងទៀត','Too short. Press and speak again.');return}
+  busy=true;mic.classList.add('busy');mic.disabled=true;
+  say('<b>កំពុងបម្លែងទៅជាអក្សរ…</b>','<b>Turning your voice into text…</b>');live.textContent='…';
+  try{
+    const pcm=toPCM16();
+    const r=await fetch('/api/stt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({audio:b64(pcm)})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok){
+      if(d.error==='not_configured')showWarn('ឧបករណ៍នេះមិនទាន់បានរៀបចំរួចទេ (Google key)។','This tool is not set up yet (Google key missing).');
+      else if(d.error==='too_long')showWarn('វែងពេក។ សូមនិយាយមិនលើស ១ នាទីក្នុងមួយដង។','Too long. Please speak up to 1 minute at a time.');
+      else showWarn('មានបញ្ហាពេលបម្លែង។ សូមសាកម្តងទៀត។','Something went wrong. Please try again.');
+      say('ចុចដើម្បីសាកម្តងទៀត','Press to try again');
+    }else if(!d.text){
+      say('មិនឮពាក្យច្បាស់ទេ សូមនិយាយឲ្យខ្លាំង និងច្បាស់ជាងនេះ','No words heard. Please speak louder and clearer.');
+    }else{
+      const v=text.value;text.value=v+(v&&!/\s$/.test(v)?' ':'')+d.text;save();text.scrollTop=text.scrollHeight;
+      say('<b>រួចរាល់!</b> ចុច Copy ឬនិយាយបន្ត','<b>Done!</b> Press Copy, or speak again to add more');mafEvent('voice_text');
+    }
+  }catch(e){showWarn('មិនមានអ៊ីនធឺណិត ឬម៉ាស៊ីនមេមិនឆ្លើយតប។ សូមសាកម្តងទៀត។','No internet, or the server did not answer. Please try again.');say('ចុចដើម្បីសាកម្តងទៀត','Press to try again')}
+  busy=false;mic.classList.remove('busy');mic.disabled=false;live.textContent='';
+}
+mic.addEventListener('click',()=>{if(busy)return;recording?stop():start()});
+
+const fallback=()=>{text.focus();text.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}return ok};
 copyBtn.addEventListener('click',async()=>{
   const s=text.value.trim();
   if(!s){say('មិនទាន់មានអក្សរទេ សូមនិយាយជាមុនសិន','Nothing to copy yet. Speak first.');return}
-  let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch(e){ok=fallback(s)}
+  let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch(e){ok=fallback()}
   copyBtn.textContent=ok?'Copied ✓ · បានចម្លង':'Select and copy · ជ្រើសរើស ហើយចម្លង';copyBtn.classList.toggle('done',ok);
   if(ok){say('<b>បានចម្លងរួច!</b> បើក Claude ហើយបិទភ្ជាប់','<b>Copied!</b> Open Claude and paste.');mafEvent('voice_copy')}
   setTimeout(()=>{copyBtn.textContent='Copy · ចម្លង';copyBtn.classList.remove('done')},2500);
